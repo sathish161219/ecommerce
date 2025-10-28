@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Uthaya Mobile Accessories — Shop</title>
+  <meta name="description" content="Uthaya Mobile Accessories — quality mobile accessories, fast delivery.">
+  <style>
+    :root{
+      --royal:#0b4db1; /* royal blue */
+      --aqua:#3fe0d0;
+      --silver:#c9d6df;
+      --bg:#0f1723;
+      --card-bg:#0b1220;
+      --glass: rgba(255,255,255,0.04);
+      --muted:#9aa7b8;
+      --accent-gradient: linear-gradient(135deg,var(--royal),var(--aqua));
+      --shadow: 0 6px 18px rgba(7,14,28,0.6);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef6;background:radial-gradient(1200px 600px at 10% 10%, rgba(11,77,177,0.08), transparent), radial-gradient(800px 400px at 90% 80%, rgba(63,224,208,0.03), transparent), #071023}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .search{flex:1;max-width:540px;margin:0 24px;display:flex}
+    .search input{flex:1;padding:12px 14px;border-radius:10px 0 0 10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .search button{padding:12px 16px;border-radius:0 10px 10px 0;border:1px solid rgba(255,255,255,0.04);background:var(--royal);color:white;font-weight:600;cursor:pointer}
+
+    .nav-actions{display:flex;gap:12px;align-items:center}
+    .icon-btn{background:var(--glass);padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+
+    main{padding:28px;max-width:1200px;margin:20px auto}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow)}
+    .hero h2{margin:0 0 8px 0;font-size:28px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .cta{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--accent-gradient);color:white;font-weight:700;text-decoration:none}
+
+    .features{display:flex;gap:12px;margin-top:12px}
+    .feature{flex:1;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center}
+    .feature h3{margin:6px 0 0 0}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .product{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);position:relative}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+    .product h4{margin:10px 0 6px 0;font-size:16px}
+    .price{font-weight:700}
+    .old{color:var(--muted);text-decoration:line-through;margin-left:8px;font-weight:500}
+    .badge{position:absolute;top:12px;left:12px;background:var(--royal);padding:6px 8px;border-radius:8px;color:white;font-size:12px}
+    .add{margin-top:10px;display:flex;gap:8px}
+    .add button{flex:1;padding:10px;border-radius:10px;border:0;cursor:pointer}
+    .btn-primary{background:var(--royal);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    aside.cart{position:fixed;right:18px;top:90px;width:360px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+    .cart h3{margin:0 0 8px 0}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+
+    footer{padding:18px 28px;margin-top:36px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      aside.cart{display:none}
+      .search{max-width:unset;margin:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">UM</div>
+      <div>
+        <h1>Uthaya Mobile Accessories</h1>
+        <p>Royal Blue • Aqua • Silver — Quality you can trust</p>
+      </div>
+    </div>
+
+    <div class="search">
+      <input id="searchInput" placeholder="Search products, e.g. charger, case, earphones...">
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="nav-actions">
+      <div class="icon-btn" title="Featured">⭐</div>
+      <div class="icon-btn" id="cartToggle" title="Cart">🛒<span id="cartCount" style="margin-left:6px">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Welcome to Uthaya — mobile accessories made modern</h2>
+        <p>Discover curated chargers, cases, earphones and more. Free delivery over AED 99. 30-day returns. Secure checkout.</p>
+        <a href="#products" class="cta">Shop Featured</a>
+
+        <div class="features">
+          <div class="feature">
+            <strong>Fast Delivery</strong>
+            <div style="color:var(--muted);font-size:13px">Same-day in Dubai</div>
+          </div>
+          <div class="feature">
+            <strong>Warranty</strong>
+            <div style="color:var(--muted);font-size:13px">6 months on selected items</div>
+          </div>
+          <div class="feature">
+            <strong>Secure Payment</strong>
+            <div style="color:var(--muted);font-size:13px">Card, Apple Pay, Cash on Delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" style="display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200&q=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="hero" style="width:100%;border-radius:10px;max-height:260px;object-fit:cover">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">Featured — Magnetic Wireless Charger</div>
+            <div style="color:var(--muted);font-size:13px">Ultra-fast 30W • Sleek metal finish</div>
+          </div>
+          <div>
+            <div style="font-weight:700">AED 129</div>
+            <a class="cta" href="#products" style="padding:8px 12px;font-size:14px">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h3 style="margin:6px 0 16px 0">Featured Products</h3>
+      <div class="grid" id="productGrid">
+        <!-- products inserted by JS -->
+      </div>
+    </section>
+
+    <section style="margin-top:28px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)">
+      <h3>Company Profile</h3>
+      <p style="color:var(--muted)">Uthaya Mobile Accessories is a family-owned business based in Tamil Nadu with distribution across the UAE. We deliver quality-tested mobile accessories, dedicated support, and B2B supply for retailers and wholesalers.</p>
+      <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+        <div style="min-width:220px">
+          <strong>Address</strong>
+          <div style="color:var(--muted);font-size:13px">1/147 North Muslim Street, Kurumbar - 628207</div>
+        </div>
+        <div style="min-width:220px">
+          <strong>Contact</strong>
+          <div style="color:var(--muted);font-size:13px">email: ksathish511@gmail.com | Phone: +971 50 123 4567</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>Contact Us</h3>
+      <form id="contactForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px">
+        <input name="name" placeholder="Your name" style="padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+        <input name="email" placeholder="Email" style="padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+        <input name="subject" placeholder="Subject" style="grid-column:1 / -1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit">
+        <textarea name="message" placeholder="Message" rows="4" style="grid-column:1 / -1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit"></textarea>
+        <button type="submit" style="grid-column:1 / -1;padding:12px;border-radius:10px;background:var(--royal);border:0;color:white">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <aside class="cart" id="cart" style="display:none">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700">Total: <span id="cartTotal">AED 0</span></div>
+      <button id="checkoutBtn" style="padding:10px 12px;border-radius:8px;background:var(--aqua);border:0;font-weight:700;cursor:pointer">Checkout</button>
+    </div>
+  </aside>
+
+  <footer>
+    <div>&copy; <span id="year"></span> Uthaya Mobile Accessories</div>
+    <div style="color:var(--muted)">Designed with ♥ • Royal Blue + Aqua + Silver</div>
+  </footer>
+
+  <script>
+    // sample product data — replace images & details with real inventory
+    const products = [
+      {id:1,title:'Magnetic Wireless Charger',price:129,oldPrice:159,img:'https://images.unsplash.com/photo-1606813902823-2b8f2b9d2b4f?w=800&q=60'},
+      {id:2,title:'Fast USB-C Cable (1.5m)',price:39,img:'https://images.unsplash.com/photo-1585386959984-a415522e6d9b?w=800&q=60'},
+      {id:3,title:'Silicone Phone Case',price:49,img:'https://images.unsplash.com/photo-1539883256874-72b13b3a1f6b?w=800&q=60'},
+      {id:4,title:'Noise Cancelling Earbuds',price:199,oldPrice:249,img:'https://images.unsplash.com/photo-1589382331023-1f1f0b1a1b2c?w=800&q=60'},
+      {id:5,title:'Power Bank 20,000mAh',price:159,img:'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=800&q=60'},
+      {id:6,title:'Tempered Glass Screen Protector',price:19,img:'https://images.unsplash.com/photo-1545239351-1141bd82e8a6?w=800&q=60'}
+    ];
+
+    const productGrid = document.getElementById('productGrid');
+    const cartToggle = document.getElementById('cartToggle');
+    const cartEl = document.getElementById('cart');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    let cart = [];
+
+    function renderProducts(list){
+      productGrid.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('div'); el.className='product';
+        el.innerHTML = `
+          ${p.oldPrice ? '<div class="badge">SALE</div>':''}
+          <img src="${p.img}" alt="${p.title}">
+          <h4>${p.title}</h4>
+          <div><span class="price">AED ${p.price}</span> ${p.oldPrice? `<span class="old">AED ${p.oldPrice}</span>` : ''}</div>
+          <div class="add">
+            <button class="btn-primary" onclick="addToCart(${p.id})">Add to cart</button>
+            <button class="btn-ghost" onclick="quickView(${p.id})">Quick view</button>
+          </div>
+        `;
+        productGrid.appendChild(el);
+      });
+    }
+
+    function addToCart(id){
+      const item = products.find(p=>p.id===id);
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty++;
+      else cart.push({id:item.id,title:item.title,price:item.price,qty:1,img:item.img});
+      updateCartUI();
+    }
+
+    function quickView(id){
+      const p = products.find(x=>x.id===id);
+      alert(p.title + '\n\nPrice: AED ' + p.price + (p.oldPrice ? '\nOld price: AED '+p.oldPrice:'') + '\n\nReplace this with a modal if you prefer.');
+    }
+
+    function updateCartUI(){
+      cartItemsEl.innerHTML = '';
+      let total=0; let count=0;
+      cart.forEach(it=>{
+        total += it.price*it.qty; count += it.qty;
+        const div = document.createElement('div'); div.className='cart-item';
+        div.innerHTML = `<img src="${it.img}" alt="${it.title}"><div style=\"flex:1\"><div style=\"font-weight:700\">${it.title}</div><div style=\"color:var(--muted)\">AED ${it.price} × ${it.qty}</div></div><div><button onclick=\"changeQty(${it.id},1)\">+</button><button onclick=\"changeQty(${it.id},-1)\">-</button></div>`;
+        cartItemsEl.appendChild(div);
+      });
+      cartCount.innerText = count;
+      cartTotal.innerText = 'AED ' + total.toFixed(2);
+    }
+
+    function changeQty(id,delta){
+      const item = cart.find(c=>c.id===id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+      updateCartUI();
+    }
+
+    cartToggle.addEventListener('click',()=>{
+      cartEl.style.display = cartEl.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('searchBtn').addEventListener('click',()=>{
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = products.filter(p=>p.title.toLowerCase().includes(q));
+      renderProducts(filtered.length ? filtered : products);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit',(e)=>{
+      e.preventDefault();
+      alert('Thanks! Message sent. (This demo uses client-side form only — connect to a backend to store messages)');
+      e.target.reset();
+    });
+
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // initial render
+    renderProducts(products);
+  </script>
+</body>
+</html>
